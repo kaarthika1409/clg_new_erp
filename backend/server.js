@@ -5,11 +5,11 @@ require('dotenv').config();
 
 const app = express();
 
-// ✅ Allowed origins (add your Vercel frontend link later)
+// ✅ Allowed origins (include your frontend domain)
 const allowedOrigins = [
   'http://localhost:3000',
-  'http://localhost:5000',
-  'https://erp-clg.vercel.app/login' // Replace with actual deployed frontend URL
+  'http://localhost:5173',
+  'https://clg-new-erp-3jeg.vercel.app' // ✅ Full domain only
 ];
 
 const corsOptions = {
@@ -56,19 +56,19 @@ mongoose
     app.use('/api/courses', require('./routes/courseRoutes'));
     app.use('/api/leaves', require('./routes/leaves'));
 
-    // ✅ Basic health route
+    // ✅ Health check
     app.get('/', (req, res) => {
       res.json({ message: 'College ERP System API is running ✅' });
     });
 
-    // ✅ Error handler (keep at the bottom)
+    // ✅ Error handler
     app.use((err, req, res, next) => {
       console.error('🔥 Error:', err.stack);
       res.status(500).json({ error: err.message });
     });
 
     // ✅ Start the server
-    const PORT = process.env.PORT || 5001;
+    const PORT = process.env.PORT || 5000;
     const server = app.listen(PORT, () => {
       console.log(`🚀 Server running on port ${PORT}`);
     });
@@ -76,7 +76,7 @@ mongoose
     // ✅ Handle server errors
     server.on('error', (error) => {
       if (error.code === 'EADDRINUSE') {
-        console.error(`⚠️ Port ${PORT} is already in use. Please stop the other process or use a different port.`);
+        console.error(`⚠️ Port ${PORT} is already in use.`);
       } else {
         console.error('Server error:', error);
       }
@@ -84,6 +84,6 @@ mongoose
     });
   })
   .catch((err) => {
-    console.error('❌ MongoDB Atlas connection error:', err);
+    console.error('❌ MongoDB connection error:', err);
     process.exit(1);
   });
